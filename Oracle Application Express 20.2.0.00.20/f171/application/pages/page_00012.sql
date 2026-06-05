@@ -1,0 +1,274 @@
+prompt --application/pages/page_00012
+begin
+--   Manifest
+--     PAGE: 00012
+--   Manifest End
+wwv_flow_api.component_begin (
+ p_version_yyyy_mm_dd=>'2020.10.01'
+,p_release=>'20.2.0.00.20'
+,p_default_workspace_id=>156885887846173619
+,p_default_application_id=>171
+,p_default_id_offset=>0
+,p_default_owner=>'IVDUE'
+);
+wwv_flow_api.create_page(
+ p_id=>12
+,p_user_interface_id=>wwv_flow_api.id(159504469300740603)
+,p_name=>'ediar requistos '
+,p_alias=>'EDIAR-REQUISTOS'
+,p_page_mode=>'MODAL'
+,p_step_title=>'REQUISITO'
+,p_autocomplete_on_off=>'OFF'
+,p_javascript_code=>'var htmldb_delete_message=''"DELETE_CONFIRM_MSG"'';'
+,p_page_template_options=>'#DEFAULT#'
+,p_protection_level=>'C'
+,p_last_updated_by=>'ADMIN_IVDUE'
+,p_last_upd_yyyymmddhh24miss=>'20260604012923'
+);
+wwv_flow_api.create_page_plug(
+ p_id=>wwv_flow_api.id(171206085439549405)
+,p_plug_name=>'Editar'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>wwv_flow_api.id(159419220530740538)
+,p_plug_display_sequence=>10
+,p_plug_display_point=>'BODY'
+,p_query_type=>'TABLE'
+,p_query_table=>'IV_REQUISITO'
+,p_include_rowid_column=>false
+,p_is_editable=>true
+,p_edit_operations=>'i:u:d'
+,p_lost_update_check_type=>'VALUES'
+,p_plug_source_type=>'NATIVE_FORM'
+,p_plug_query_options=>'DERIVED_REPORT_COLUMNS'
+);
+wwv_flow_api.create_page_button(
+ p_id=>wwv_flow_api.id(171209690239549462)
+,p_button_sequence=>30
+,p_button_plug_id=>wwv_flow_api.id(171206085439549405)
+,p_button_name=>'SAVE'
+,p_button_action=>'DEFINED_BY_DA'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>wwv_flow_api.id(159481778924740585)
+,p_button_is_hot=>'Y'
+,p_button_image_alt=>'Aplicar cambios'
+,p_button_position=>'REGION_TEMPLATE_CHANGE'
+,p_warn_on_unsaved_changes=>null
+,p_button_condition=>'P12_ID_REQUISITO'
+,p_button_condition_type=>'ITEM_IS_NOT_NULL'
+,p_button_cattributes=>'type="button"'
+,p_database_action=>'UPDATE'
+);
+wwv_flow_api.create_page_button(
+ p_id=>wwv_flow_api.id(171208446286549461)
+,p_button_sequence=>10
+,p_button_plug_id=>wwv_flow_api.id(171206085439549405)
+,p_button_name=>'CANCEL'
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>wwv_flow_api.id(159481778924740585)
+,p_button_image_alt=>'Cancelar'
+,p_button_position=>'REGION_TEMPLATE_CLOSE'
+);
+wwv_flow_api.create_page_button(
+ p_id=>wwv_flow_api.id(171210056060549462)
+,p_button_sequence=>40
+,p_button_plug_id=>wwv_flow_api.id(171206085439549405)
+,p_button_name=>'CREATE'
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>wwv_flow_api.id(159481778924740585)
+,p_button_is_hot=>'Y'
+,p_button_image_alt=>'Crear'
+,p_button_position=>'REGION_TEMPLATE_CREATE'
+,p_button_condition=>'P12_ID_REQUISITO'
+,p_button_condition_type=>'ITEM_IS_NULL'
+,p_database_action=>'INSERT'
+);
+wwv_flow_api.create_page_button(
+ p_id=>wwv_flow_api.id(171209286119549462)
+,p_button_sequence=>20
+,p_button_plug_id=>wwv_flow_api.id(171206085439549405)
+,p_button_name=>'DELETE'
+,p_button_action=>'DEFINED_BY_DA'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>wwv_flow_api.id(159481778924740585)
+,p_button_image_alt=>'Eliminar '
+,p_button_position=>'REGION_TEMPLATE_DELETE'
+,p_button_execute_validations=>'N'
+,p_warn_on_unsaved_changes=>null
+,p_button_condition=>'P12_ID_REQUISITO'
+,p_button_condition_type=>'ITEM_IS_NOT_NULL'
+,p_database_action=>'DELETE'
+);
+wwv_flow_api.create_page_item(
+ p_id=>wwv_flow_api.id(171206460588549405)
+,p_name=>'P12_ID_REQUISITO'
+,p_source_data_type=>'NUMBER'
+,p_is_primary_key=>true
+,p_item_sequence=>10
+,p_item_plug_id=>wwv_flow_api.id(171206085439549405)
+,p_item_source_plug_id=>wwv_flow_api.id(171206085439549405)
+,p_source=>'ID_REQUISITO'
+,p_source_type=>'REGION_SOURCE_COLUMN'
+,p_display_as=>'NATIVE_HIDDEN'
+,p_is_persistent=>'N'
+,p_protection_level=>'S'
+,p_attribute_01=>'Y'
+);
+wwv_flow_api.create_page_item(
+ p_id=>wwv_flow_api.id(171206763908549442)
+,p_name=>'P12_NOMBRE'
+,p_source_data_type=>'VARCHAR2'
+,p_is_required=>true
+,p_item_sequence=>20
+,p_item_plug_id=>wwv_flow_api.id(171206085439549405)
+,p_item_source_plug_id=>wwv_flow_api.id(171206085439549405)
+,p_prompt=>'Nombre'
+,p_source=>'NOMBRE'
+,p_source_type=>'REGION_SOURCE_COLUMN'
+,p_display_as=>'NATIVE_TEXT_FIELD'
+,p_cSize=>60
+,p_cMaxlength=>300
+,p_field_template=>wwv_flow_api.id(159480963561740582)
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_attribute_01=>'N'
+,p_attribute_02=>'N'
+,p_attribute_04=>'TEXT'
+,p_attribute_05=>'BOTH'
+);
+wwv_flow_api.create_page_item(
+ p_id=>wwv_flow_api.id(171207167550549460)
+,p_name=>'P12_ACTIVO'
+,p_source_data_type=>'VARCHAR2'
+,p_item_sequence=>30
+,p_item_plug_id=>wwv_flow_api.id(171206085439549405)
+,p_item_source_plug_id=>wwv_flow_api.id(171206085439549405)
+,p_prompt=>'Activo'
+,p_source=>'ACTIVO'
+,p_source_type=>'REGION_SOURCE_COLUMN'
+,p_display_as=>'NATIVE_RADIOGROUP'
+,p_lov=>unistr('STATIC:S\00ED;S,No;N')
+,p_field_template=>wwv_flow_api.id(159480645584740582)
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_lov_display_extra=>'NO'
+,p_attribute_01=>'1'
+,p_attribute_02=>'NONE'
+);
+wwv_flow_api.create_page_da_event(
+ p_id=>wwv_flow_api.id(176029321617548339)
+,p_name=>'Guardar y cerrar'
+,p_event_sequence=>10
+,p_triggering_element_type=>'BUTTON'
+,p_triggering_button_id=>wwv_flow_api.id(171209690239549462)
+,p_bind_type=>'bind'
+,p_bind_event_type=>'click'
+);
+wwv_flow_api.create_page_da_action(
+ p_id=>wwv_flow_api.id(176029425443548340)
+,p_event_id=>wwv_flow_api.id(176029321617548339)
+,p_event_result=>'TRUE'
+,p_action_sequence=>20
+,p_execute_on_page_init=>'N'
+,p_action=>'NATIVE_EXECUTE_PLSQL_CODE'
+,p_attribute_01=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'BEGIN',
+'    UPDATE IV_REQUISITO',
+'    SET NOMBRE = :P12_NOMBRE,',
+'        ACTIVO = :P12_ACTIVO',
+'    WHERE ID_REQUISITO = :P12_ID_REQUISITO;',
+'END;'))
+,p_attribute_02=>'P12_ID_REQUISITO,P12_NOMBRE,P12_ACTIVO'
+,p_attribute_05=>'PLSQL'
+,p_wait_for_result=>'Y'
+);
+wwv_flow_api.create_page_da_action(
+ p_id=>wwv_flow_api.id(176029947147548345)
+,p_event_id=>wwv_flow_api.id(176029321617548339)
+,p_event_result=>'TRUE'
+,p_action_sequence=>30
+,p_execute_on_page_init=>'N'
+,p_action=>'NATIVE_DIALOG_CLOSE'
+);
+wwv_flow_api.create_page_da_event(
+ p_id=>wwv_flow_api.id(176029504576548341)
+,p_name=>'Eliminar y cerrar'
+,p_event_sequence=>20
+,p_triggering_element_type=>'BUTTON'
+,p_triggering_button_id=>wwv_flow_api.id(171209286119549462)
+,p_bind_type=>'bind'
+,p_bind_event_type=>'click'
+);
+wwv_flow_api.create_page_da_action(
+ p_id=>wwv_flow_api.id(176030123672548347)
+,p_event_id=>wwv_flow_api.id(176029504576548341)
+,p_event_result=>'TRUE'
+,p_action_sequence=>10
+,p_execute_on_page_init=>'N'
+,p_action=>'NATIVE_CONFIRM'
+,p_attribute_01=>unistr('\00BFEst\00E1 seguro de que desea eliminar este requisito?')
+);
+wwv_flow_api.create_page_da_action(
+ p_id=>wwv_flow_api.id(176029682228548342)
+,p_event_id=>wwv_flow_api.id(176029504576548341)
+,p_event_result=>'TRUE'
+,p_action_sequence=>20
+,p_execute_on_page_init=>'N'
+,p_action=>'NATIVE_EXECUTE_PLSQL_CODE'
+,p_attribute_01=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'BEGIN',
+'    DELETE FROM IV_REQUISITO',
+'    WHERE ID_REQUISITO = :P12_ID_REQUISITO;',
+'END;'))
+,p_attribute_02=>'P12_ID_REQUISITO'
+,p_attribute_05=>'PLSQL'
+,p_wait_for_result=>'Y'
+);
+wwv_flow_api.create_page_da_action(
+ p_id=>wwv_flow_api.id(176030010138548346)
+,p_event_id=>wwv_flow_api.id(176029504576548341)
+,p_event_result=>'TRUE'
+,p_action_sequence=>30
+,p_execute_on_page_init=>'N'
+,p_action=>'NATIVE_DIALOG_CLOSE'
+);
+wwv_flow_api.create_page_da_event(
+ p_id=>wwv_flow_api.id(176029773851548343)
+,p_name=>'New_2'
+,p_event_sequence=>30
+,p_triggering_element_type=>'REGION'
+,p_triggering_region_id=>wwv_flow_api.id(171206085439549405)
+,p_bind_type=>'bind'
+,p_bind_event_type=>'apexafterclosedialog'
+);
+wwv_flow_api.create_page_da_action(
+ p_id=>wwv_flow_api.id(176029851087548344)
+,p_event_id=>wwv_flow_api.id(176029773851548343)
+,p_event_result=>'TRUE'
+,p_action_sequence=>10
+,p_execute_on_page_init=>'N'
+,p_action=>'NATIVE_REFRESH'
+,p_affected_elements_type=>'REGION'
+,p_affected_region_id=>wwv_flow_api.id(171206085439549405)
+);
+wwv_flow_api.create_page_process(
+ p_id=>wwv_flow_api.id(171210442470549462)
+,p_process_sequence=>10
+,p_process_point=>'BEFORE_HEADER'
+,p_region_id=>wwv_flow_api.id(171206085439549405)
+,p_process_type=>'NATIVE_FORM_INIT'
+,p_process_name=>'Initialize form ediar requistos '
+);
+wwv_flow_api.create_page_process(
+ p_id=>wwv_flow_api.id(176028137132548327)
+,p_process_sequence=>20
+,p_process_point=>'ON_SUBMIT_BEFORE_COMPUTATION'
+,p_process_type=>'NATIVE_CLOSE_WINDOW'
+,p_process_name=>'Cerrar Dialogo'
+,p_error_display_location=>'INLINE_IN_NOTIFICATION'
+,p_process_when_button_id=>wwv_flow_api.id(171209690239549462)
+);
+wwv_flow_api.component_end;
+end;
+/

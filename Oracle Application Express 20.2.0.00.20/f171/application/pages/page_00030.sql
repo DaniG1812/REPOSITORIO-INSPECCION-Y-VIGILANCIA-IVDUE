@@ -1,0 +1,179 @@
+prompt --application/pages/page_00030
+begin
+--   Manifest
+--     PAGE: 00030
+--   Manifest End
+wwv_flow_api.component_begin (
+ p_version_yyyy_mm_dd=>'2020.10.01'
+,p_release=>'20.2.0.00.20'
+,p_default_workspace_id=>156885887846173619
+,p_default_application_id=>171
+,p_default_id_offset=>0
+,p_default_owner=>'IVDUE'
+);
+wwv_flow_api.create_page(
+ p_id=>30
+,p_user_interface_id=>wwv_flow_api.id(159504469300740603)
+,p_name=>'todos los requisitos '
+,p_alias=>'TODOS-LOS-REQUISITOS'
+,p_step_title=>'todos los requisitos '
+,p_autocomplete_on_off=>'OFF'
+,p_page_template_options=>'#DEFAULT#'
+,p_last_updated_by=>'ADMIN_IVDUE'
+,p_last_upd_yyyymmddhh24miss=>'20260604020510'
+);
+wwv_flow_api.create_page_plug(
+ p_id=>wwv_flow_api.id(342494908971078314)
+,p_plug_name=>'Report_requi'
+,p_region_template_options=>'#DEFAULT#'
+,p_component_template_options=>'#DEFAULT#'
+,p_plug_template=>wwv_flow_api.id(159417342431740537)
+,p_plug_display_sequence=>10
+,p_plug_display_point=>'BODY'
+,p_query_type=>'TABLE'
+,p_query_table=>'IV_REQUISITO'
+,p_include_rowid_column=>false
+,p_plug_source_type=>'NATIVE_IR'
+,p_ajax_items_to_submit=>'P30CIRCU_1,P30NOVE_1'
+,p_plug_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_prn_content_disposition=>'ATTACHMENT'
+,p_prn_document_header=>'APEX'
+,p_prn_units=>'INCHES'
+,p_prn_paper_size=>'LETTER'
+,p_prn_width=>11
+,p_prn_height=>8.5
+,p_prn_orientation=>'HORIZONTAL'
+,p_prn_page_header=>'Report_requi'
+,p_prn_page_header_font_color=>'#000000'
+,p_prn_page_header_font_family=>'Helvetica'
+,p_prn_page_header_font_weight=>'normal'
+,p_prn_page_header_font_size=>'12'
+,p_prn_page_footer_font_color=>'#000000'
+,p_prn_page_footer_font_family=>'Helvetica'
+,p_prn_page_footer_font_weight=>'normal'
+,p_prn_page_footer_font_size=>'12'
+,p_prn_header_bg_color=>'#EEEEEE'
+,p_prn_header_font_color=>'#000000'
+,p_prn_header_font_family=>'Helvetica'
+,p_prn_header_font_weight=>'bold'
+,p_prn_header_font_size=>'10'
+,p_prn_body_bg_color=>'#FFFFFF'
+,p_prn_body_font_color=>'#000000'
+,p_prn_body_font_family=>'Helvetica'
+,p_prn_body_font_weight=>'normal'
+,p_prn_body_font_size=>'10'
+,p_prn_border_width=>.5
+,p_prn_page_header_alignment=>'CENTER'
+,p_prn_page_footer_alignment=>'CENTER'
+,p_prn_border_color=>'#666666'
+);
+wwv_flow_api.create_worksheet(
+ p_id=>wwv_flow_api.id(342495300335078318)
+,p_max_row_count_message=>'The maximum row count for this report is #MAX_ROW_COUNT# rows.  Please apply a filter to reduce the number of records in your query.'
+,p_no_data_found_message=>'No data found.'
+,p_pagination_type=>'ROWS_X_TO_Y'
+,p_pagination_display_pos=>'BOTTOM_LEFT'
+,p_report_list_mode=>'TABS'
+,p_show_detail_link=>'C'
+,p_download_formats=>'CSV:HTML:EMAIL:XLSX:PDF:RTF'
+,p_detail_link=>'f?p=&APP_ID.:12:&SESSION.::&DEBUG.:12:P12_ID_REQUISITO:#ID_REQUISITO#'
+,p_detail_link_text=>'<img src="#IMAGE_PREFIX#app_ui/img/icons/apex-edit-pencil.png" class="apex-edit-pencil" alt="">'
+,p_owner=>'ADMIN_IVDUE'
+,p_internal_uid=>342495300335078318
+);
+wwv_flow_api.create_worksheet_column(
+ p_id=>wwv_flow_api.id(171522036248067877)
+,p_db_column_name=>'NOMBRE'
+,p_display_order=>10
+,p_column_identifier=>'A'
+,p_column_label=>'Nombre'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+);
+wwv_flow_api.create_worksheet_column(
+ p_id=>wwv_flow_api.id(171522491854067877)
+,p_db_column_name=>'ID_REQUISITO'
+,p_display_order=>20
+,p_column_identifier=>'B'
+,p_column_label=>'Id Requisito'
+,p_column_type=>'NUMBER'
+,p_column_alignment=>'RIGHT'
+);
+wwv_flow_api.create_worksheet_column(
+ p_id=>wwv_flow_api.id(171522884214067877)
+,p_db_column_name=>'ACTIVO'
+,p_display_order=>30
+,p_column_identifier=>'C'
+,p_column_label=>'Activo'
+,p_column_type=>'STRING'
+);
+wwv_flow_api.create_worksheet_rpt(
+ p_id=>wwv_flow_api.id(342757930880909668)
+,p_application_user=>'APXWS_DEFAULT'
+,p_report_seq=>10
+,p_report_alias=>'1715232'
+,p_status=>'PUBLIC'
+,p_is_default=>'Y'
+,p_report_columns=>'NOMBRE:ID_REQUISITO:ACTIVO'
+);
+wwv_flow_api.create_page_button(
+ p_id=>wwv_flow_api.id(176028806316548334)
+,p_button_sequence=>10
+,p_button_plug_id=>wwv_flow_api.id(342494908971078314)
+,p_button_name=>'Crear'
+,p_button_action=>'REDIRECT_PAGE'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>wwv_flow_api.id(159481778924740585)
+,p_button_is_hot=>'Y'
+,p_button_image_alt=>'Crear'
+,p_button_position=>'RIGHT_OF_IR_SEARCH_BAR'
+,p_button_redirect_url=>'f?p=&APP_ID.:44:&SESSION.::&DEBUG.:44::'
+);
+wwv_flow_api.create_page_da_event(
+ p_id=>wwv_flow_api.id(175571894715785319)
+,p_name=>'REFRESCAR DESPUES DEL MODAL'
+,p_event_sequence=>10
+,p_triggering_element_type=>'REGION'
+,p_triggering_region_id=>wwv_flow_api.id(342494908971078314)
+,p_bind_type=>'bind'
+,p_bind_event_type=>'apexafterclosedialog'
+);
+wwv_flow_api.create_page_da_action(
+ p_id=>wwv_flow_api.id(175571971451785320)
+,p_event_id=>wwv_flow_api.id(175571894715785319)
+,p_event_result=>'TRUE'
+,p_action_sequence=>10
+,p_execute_on_page_init=>'N'
+,p_action=>'NATIVE_REFRESH'
+,p_affected_elements_type=>'REGION'
+,p_affected_region_id=>wwv_flow_api.id(342494908971078314)
+);
+wwv_flow_api.create_page_da_action(
+ p_id=>wwv_flow_api.id(176178208726848902)
+,p_event_id=>wwv_flow_api.id(175571894715785319)
+,p_event_result=>'TRUE'
+,p_action_sequence=>20
+,p_execute_on_page_init=>'N'
+,p_action=>'NATIVE_JAVASCRIPT_CODE'
+,p_attribute_01=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'apex.message.showPageSuccess("Cambios aplicados");',
+'',
+'setTimeout(function() {',
+'    apex.message.hidePageSuccess();',
+'}, 3000);'))
+);
+wwv_flow_api.create_page_process(
+ p_id=>wwv_flow_api.id(171530466856194601)
+,p_process_sequence=>10
+,p_process_point=>'AFTER_SUBMIT'
+,p_process_type=>'NATIVE_FORM_DML'
+,p_process_name=>'New'
+,p_attribute_01=>'REGION_SOURCE'
+,p_attribute_05=>'Y'
+,p_attribute_06=>'Y'
+,p_attribute_08=>'Y'
+,p_error_display_location=>'INLINE_IN_NOTIFICATION'
+);
+wwv_flow_api.component_end;
+end;
+/
